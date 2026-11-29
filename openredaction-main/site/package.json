@@ -1,0 +1,37 @@
+{
+  "name": "silro-masking-legal-pro-site",
+  "version": "2.3.1",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 3939",
+    "dev:desktop": "next dev -H 127.0.0.1 -p 3939",
+    "build": "next build",
+    "build:desktop": "next build",
+    "start": "next start -H 127.0.0.1 -p 3939",
+    "start:desktop": "next start -H 127.0.0.1 -p 3939",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "cfb": "^1.2.2",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.344.0",
+    "mammoth": "^1.6.0",
+    "next": "^15.5.29",
+    "openredaction": "file:../packages/core",
+    "pdf-parse": "^1.1.1",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "autoprefixer": "^10.4.17",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^15.5.29",
+    "postcss": "^8.4.33",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5.4.0"
+  }
+}

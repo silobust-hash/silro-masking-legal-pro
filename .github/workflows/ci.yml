@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Unit Tests + Type Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    defaults:
+      run:
+        working-directory: openredaction-main/packages/core
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: openredaction-main/package-lock.json
+
+      - name: Install dependencies (workspace root)
+        working-directory: openredaction-main
+        run: npm ci --no-audit --no-fund
+
+      - name: Type check (strict)
+        run: npx tsc --noEmit
+
+      - name: Build core
+        run: npm run build
+
+      - name: Run unit tests (vitest)
+        run: npm test
+
+      - name: Run Korean labor scenario smoke test
+        run: node scripts/ci-smoke.mjs
